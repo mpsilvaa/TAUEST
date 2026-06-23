@@ -81,11 +81,13 @@ def gen_AR1(timestamps, tau, seed=None, rng=None):
 def plot_timeseries_scatter(
     times,
     y,
+    yerr=None,
     title=None,
     xlabel="Time",
     ylabel="Value",
     s=6,
     alpha=0.8,
+    capsize=2,
     show=True
 ):
     """
@@ -95,14 +97,26 @@ def plot_timeseries_scatter(
     RV, FWHM, BIS, flux, or activity indicators.
     """
     fig, ax = plt.subplots(figsize=(9, 5))
+    
+    if yerr is None:
+        ax.scatter(times, y, s=s, alpha=alpha)
+    else:
+        ax.errorbar(
+            times,
+            y,
+            yerr=yerr,
+            fmt="o",
+            markersize=s,
+            alpha=alpha,
+            capsize=capsize,
+            linestyle="none",
+        )
 
-    ax.scatter(times, y, s=s, alpha=alpha)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
 
     if title is not None:
         ax.set_title(title)
-
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
 
